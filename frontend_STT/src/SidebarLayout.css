@@ -1,0 +1,227 @@
+/* src/SidebarLayout.css */
+.sidebar-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* CỘT SIDEBAR BÊN TRÁI */
+.left-sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  border-right: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.brand-sparkle {
+  font-size: 1.5rem;
+  color: #3b82f6;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.session-pill {
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  margin-bottom: 16px;
+}
+
+/* ĐỒNG HỒ ĐO SAS-SV */
+.sidebar-gauge-card {
+  background: var(--bg-app);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.gauge-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.gauge-svg {
+  width: 100%;
+  max-width: 165px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.gauge-value {
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 0 14px;
+}
+
+/* MENU ĐIỀU HƯỚNG */
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.sidebar-nav-item.active {
+  background: rgba(59, 130, 246, 0.14);
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* GÓC DƯỚI BÊN TRÁI */
+.sidebar-bottom-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.anon-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anon-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+}
+
+.anon-meta span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.theme-mini-btn {
+  border: none;
+  background: var(--bg-app);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* KHÔNG GIAN LÀM VIỆC BÊN PHẢI */
+.right-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workspace-topbar {
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--panel-bg);
+}
+
+.workspace-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.workspace-status {
+  font-size: 0.8rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.workspace-body {
+  padding: 24px 28px;
+  flex: 1;
+}
+
+.mobile-hamburger {
+  display: none;
+  font-size: 1.3rem;
+  background: none;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+@media (max-width: 860px) {
+  .left-sidebar {
+    position: fixed;
+    left: -290px;
+    transition: left 0.25s ease;
+  }
+  .left-sidebar.open {
+    left: 0;
+  }
+  .mobile-hamburger {
+    display: inline-block;
+  }
+  .workspace-body {
+    padding: 16px;
+  }
+}
